@@ -14,6 +14,8 @@
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageArticles&articleId=0">
+<bx:dump var="#articleid#" label="articleId">
+
                     New
                 </a>
             </li>
@@ -29,6 +31,8 @@
     <div class="col-sm-9 mt-4">
         <bx:if articleId gt -1>
             <bx:set articles = articleService.getArticleById(articleId) />
+            <bx:dump var="#articleId#" label="articleId in if">
+            <bx:dump var="#articles.len()#" label="articles.len()">
             <bx:set articleData = articles.len() ? articles[1] : {"title":"","description":"","active":0, "id":0} />
            <!---bx:dump var="#articleData#" /--->
             <form method="POST" action="#cgi.script_name#?tool=manageArticles">

@@ -1,9 +1,18 @@
 <bx:output>
 <bx:param name="bookId" default="-1" />
 <bx:set bookService = new finalProject.common.Books() />
+<bx:set publisherService = new finalProject.common.Publishers() />
+
 <bx:if form.keyExists("isbn13") && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != "">
-    <bx:set bookService.saveBook(trim(form.isbn13), trim(form.title), 
-        trim(form.isbn), form.weight, form.pages) />
+    <bx:if form.keyExists("bookCover") && form.bookCover.len()>
+        <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
+        <bx:file action="move" source="#fileData.serverDirectory#/#fileData.serverFile#" destination="#expandpath('/images')#" />
+        <bx:set form.image=fileData.serverFile />
+</bx:if>
+
+
+        <bx:set bookService.saveBook(trim(form.isbn13), trim(form.title), 
+            trim(form.isbn), form.weight, form.pages, form.publisherId, form.synopsis, form.image) />
 </bx:if>
 
 <bx:set allBooks = bookService.allBooks() />
@@ -13,6 +22,7 @@
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageBooks&bookId=0">
+<bx:dump var="#bookId#" label="bookId">
                     New
                 </a>
             </li>
@@ -30,10 +40,13 @@
 
     <div class="col-sm-9 mt-4">
         <bx:if bookId gt -1>
-            <bx:set books = bookService.getBookByIsbn13(bookId) />
-            <bx:set bookData = books.len() ? books[1] : {"isbn13":"", "title":"", "isbn":"", "weight":0, "pages":0} />
-           <!---bx:dump var="#bookData#" /--->
-            <form method="POST" action="#cgi.script_name#?tool=manageBooks">
+            <bx:set publishers = publisherService.allPublishers() />
+            <bx:set books = bookService.getBookByIsbn13(isbn13=bookId) />
+            <bx:dump var="#bookId#" label="bookId in if" />
+            <bx:dump var="#books.len()#" label="books.len()" />
+            <bx:set bookData = books.len() ? books[1] : {"isbn13":"", "title":"", "isbn":"", "weight":0, "pages":0, "publisherId":0, "synopsis":"", "image":""} />
+            <bx:dump var="#bookData#" />
+            <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 
                 <div class="form-floating mb-3" style="height: 60px;">
                     <input type="number" class="form-control h-100" id="floatingInput01" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#" />
@@ -47,7 +60,7 @@
                 <div class="form-floating mb-3" style="height: 60px;">
                     <input type="number" class="form-control h-100" id="floatingInput03" placeholder="ISBN" name="isbn" value="#bookData.isbn#" />
                     <label for="floatingInput03">ISBN</label>
-                </div>                
+                </div>  
                 <div class="row mb-3">
                     <div class="col-sm-6">
                         <div class="form-floating" style="height: 60px;">
@@ -60,9 +73,32 @@
                             <input type="number" class="form-control h-100" id="floatingInput05" placeholder="Pages" name="pages" value="#bookData.pages#" />
                             <label for="floatingInput05">Pages</label>
                         </div>
+                    </div>
                 </div>
-                </div>
+                <div class="form-floating mb-3" style="height: 60px;">
+                    <select name="publisherId" class="form-select" aria-label="Default select example" id="publisherId">
+                        <option value="">Select Publisher</option>
+                        <bx:loop array="#publishers#" index="publisher">
+                            <option value="#publisher.id#" #bookData.publisherId eq publisher.id ? "selected" : ""#>#publisher.name#</option>
+                        </bx:loop>
+                    </select>
+                    <label for="publisherId">Publisher</label>
+                </div>  
+                <div class="mb-3" style="height: 440px;">
+                    <label for="textarea">Synopsis</label>
+                    <textarea class="form-control h-75" placeholder="Synopsis" id="textarea" name="synopsis">#bookData.synopsis#</textarea>
 
+                </div>
+                <label for="bookCover">Cover</label>
+                <div class="row">
+                    <div class="col-sm-3">
+                        <img src="/images/#bookData.image#" alt="#bookData.title#" class="img-fluid">
+                    </div>
+                    <div class="col-sm-9">
+                        <input type="hidden" class="form-control" id="floatingInput06" placeholder="Image" name="image" value="#bookData.image#">
+                        <input type="file" name="bookCover" id="bookCover" accept="image/*" class="form-control">
+                    </div>
+                </div>
                 <button type="submit" class="btn btn-primary mb-3">Save</button>
             </form>
         
@@ -71,3 +107,14 @@
 
 </div>
 </bx:output>
+<script src="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/hugerte.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/hugerte@1.0.15/skins/ui/oxide/skin.min.css">
+<script type="text/javascript">
+    hugerte.init({
+        selector: 'textarea', // change this value according to your HTML
+        plugins: 'a_hugerte_plugin',
+        a_plugin_option: true,
+        a_configuration_option: 400
+    
+    });
+</script>

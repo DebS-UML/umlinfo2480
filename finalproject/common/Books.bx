@@ -2,22 +2,26 @@ class {
 
     function saveBook( required string isbn13="", 
         required string title="", string isbn="", weight=0,
-        pages=0){
+        pages=0, publisherId=0, string synopsis="", image=""){
        
        arguments.weight = !isValid("numeric", arguments.weight) ? 0 : arguments.weight;
        arguments.pages = !isValid("numeric", arguments.pages) ? 0 : arguments.pages;
 
        queryExecute("
-                INSERT INTO books (isbn13, title, isbn, weight, pages) 
-                VALUES (:isbn13, :title, :isbn, :weight, :pages)
+                INSERT INTO books (isbn13, title, isbn, weight, pages, publisherId, synopsis, image) 
+                VALUES (:isbn13, :title, :isbn, :weight, :pages, :publisherId, :synopsis, :image)
                 ON DUPLICATE KEY UPDATE 
-                    title=:title, isbn=:isbn, weight=:weight, pages=:pages
+                    title=:title, isbn=:isbn, weight=:weight, pages=:pages, publisherId=:publisherId, 
+                        synopsis=:synopsis, image=:image
             ",{
                 isbn13:arguments.isbn13,
                 title:arguments.title,
                 isbn:arguments.isbn,
                 weight:arguments.weight,
-                pages:arguments.pages
+                pages:arguments.pages,
+                publisherId:arguments.publisherId,
+                synopsis:arguments.synopsis,
+                image:arguments.image
             });
 
     }
