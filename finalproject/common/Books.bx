@@ -26,15 +26,12 @@ class {
 
     }
 
-    function allBooks(isbn13=0){
-        var extra = isbn13 > 0 ? " where isbn13=#isbn13#" : "";
+    function allBooks(isbn13=-1){
+        var extra = isbn13 >= 0 ? " where isbn13=#isbn13#" : "";
         
         return queryExecute("SELECT * FROM books #extra#",{},{returntype:"array"});
     }
 
-    function getBookByIsbn13( required string isbn13 ){
-        return queryExecute("SELECT * FROM books WHERE isbn13 = :isbn13", {isbn13:arguments.isbn13},{returntype:"array"});
-        
-    }
+
 
 }

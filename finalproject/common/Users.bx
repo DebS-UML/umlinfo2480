@@ -23,15 +23,11 @@ class {
 
     }
 
-    function allPeople(id=0){
-        var extra = id > 0 ? " where id=#id#" : "";
+    function allPeople(id=-1){
+        var extra = id >= 0 ? " where id=#id#" : "";
         
         return queryExecute("SELECT * FROM people #extra#",{},{returntype:"array"});
     }
 
-    function getPersonById( required numeric personId ){
-        return queryExecute("SELECT * FROM people WHERE id = :personId", {personId:arguments.personId},{returntype:"array"});
-        
-    }
 
 }

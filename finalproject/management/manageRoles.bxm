@@ -27,7 +27,7 @@
     </div>
     <div class="col-sm-9 mt-4">
         <bx:if roleId gt -1>
-            <bx:set roles = roleService.getRoleById(roleId) />
+            <bx:set roles = roleService.allRoles(roleId) />
             <bx:set roleData = roles.len() ? roles[1] : {"name":"", "description":"", "id":0} />
            <!---bx:dump var="#roleData#" /--->
             <form method="POST" action="#cgi.script_name#?tool=manageRoles">

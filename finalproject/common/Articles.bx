@@ -18,16 +18,12 @@ class {
 
     }
 
-    function allArticles( active=-1, id=0){
-        var extra = active > -1 ? " where active=#active#" : "";
-        extra &= id > 0 ? " and id=#id#" : "";
+    function allArticles( active=-1, id=-1){
+        var extra = active > -1 ? " where active=#active#" : " where 1=1";
+        extra &= id >= 0 ? " and id=#id#" : "";
         
         return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
     }
 
-    function getArticleById( required numeric articleId ){
-        return queryExecute("SELECT * FROM articles WHERE id = :articleId", {articleId:arguments.articleId},{returntype:"array"});
-        
-    }
 
 }

@@ -16,15 +16,12 @@ class {
 
     }
 
-    function allRoles(id=0){
-        var extra = id > 0 ? " where id=#id#" : "";
+    function allRoles(id=-1){
+        var extra = id >= 0 ? " where id=#id#" : "";
         
         return queryExecute("SELECT * FROM roles #extra#",{},{returntype:"array"});
     }
 
-    function getRoleById( required numeric roleId ){
-        return queryExecute("SELECT * FROM roles WHERE id = :roleId", {roleId:arguments.roleId},{returntype:"array"});
-        
-    }
+
 
 }

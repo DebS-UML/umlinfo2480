@@ -28,7 +28,7 @@
     </div>
     <div class="col-sm-9 mt-4">
         <bx:if userId gt -1>
-            <bx:set users = userService.getPersonById(userId) />
+            <bx:set users = userService.allPeople(userId) />
             <bx:set userData = users.len() ? users[1] : {"firstName":"","lastName":"", "middleName":"",
                 "email":"","bio":"", "id":0} />
            <!---bx:dump var="#userData#" /--->

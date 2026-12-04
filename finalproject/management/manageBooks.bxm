@@ -22,11 +22,10 @@
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageBooks&bookId=0">
-<bx:dump var="#bookId#" label="bookId">
+                <!---bx:dump var="#bookId#" label="bookId"--->
                     New
                 </a>
             </li>
-
            <bx:loop array="#allBooks#" index="book">
                 <li>
                     <a href="#cgi.script_name#?tool=manageBooks&bookId=#book.isbn13#">
@@ -41,11 +40,11 @@
     <div class="col-sm-9 mt-4">
         <bx:if bookId gt -1>
             <bx:set publishers = publisherService.allPublishers() />
-            <bx:set books = bookService.getBookByIsbn13(isbn13=bookId) />
-            <bx:dump var="#bookId#" label="bookId in if" />
-            <bx:dump var="#books.len()#" label="books.len()" />
+            <bx:set books = bookService.allBooks(isbn13=bookId) />
+            <!---bx:dump var="#bookId#" label="bookId in if" /--->
+            <!---bx:dump var="#books.len()#" label="books.len()" /--->
             <bx:set bookData = books.len() ? books[1] : {"isbn13":"", "title":"", "isbn":"", "weight":0, "pages":0, "publisherId":0, "synopsis":"", "image":""} />
-            <bx:dump var="#bookData#" />
+            <!---bx:dump var="#bookData#" /--->
             <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 
                 <div class="form-floating mb-3" style="height: 60px;">
@@ -64,13 +63,13 @@
                 <div class="row mb-3">
                     <div class="col-sm-6">
                         <div class="form-floating" style="height: 60px;">
-                            <input type="number" class="form-control h-100" id="floatingInput04" placeholder="Weight" name="weight" value="#bookData.weight#" />
+                            <input type="number" class="form-control h-100" id="floatingInput04" placeholder="Weight" name="weight" min="0" value="#bookData.weight#" />
                             <label for="floatingInput04">Weight</label>
                         </div>    
                     </div/>
                     <div class="col-sm-6">            
                         <div class="form-floating" style="height: 60px;">
-                            <input type="number" class="form-control h-100" id="floatingInput05" placeholder="Pages" name="pages" value="#bookData.pages#" />
+                            <input type="number" class="form-control h-100" id="floatingInput05" placeholder="Pages" name="pages" min="0" value="#bookData.pages#" />
                             <label for="floatingInput05">Pages</label>
                         </div>
                     </div>
@@ -92,7 +91,7 @@
                 <label for="bookCover">Cover</label>
                 <div class="row">
                     <div class="col-sm-3">
-                        <img src="/images/#bookData.image#" alt="#bookData.title#" class="img-fluid">
+                        <img src="/images/#bookData.image#" alt="#bookData.title#" class="img-fluid mb-5">
                     </div>
                     <div class="col-sm-9">
                         <input type="hidden" class="form-control" id="floatingInput06" placeholder="Image" name="image" value="#bookData.image#">

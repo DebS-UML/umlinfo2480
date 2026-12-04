@@ -19,15 +19,12 @@ class {
 
     }
 
-    function allPublishers(id=0){
-        var extra = id > 0 ? " where id=#id#" : "";
+    function allPublishers(id=-1){
+        var extra = id >= 0 ? " where id=#id#" : "";
         
         return queryExecute("SELECT * FROM publishers #extra#",{},{returntype:"array"});
     }
 
-    function getPublisherById( required numeric publisherId ){
-        return queryExecute("SELECT * FROM publishers WHERE id = :publisherId", {publisherId:arguments.publisherId},{returntype:"array"});
-        
-    }
+
 
 }
