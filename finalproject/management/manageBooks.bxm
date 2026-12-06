@@ -37,7 +37,7 @@
         </ul>
     </div>
 
-    <div class="col-sm-9 mt-4">
+    <div class="col-sm-9 mt-4 centralsegment">
         <bx:if bookId gt -1>
             <bx:set publishers = publisherService.allPublishers() />
             <bx:set books = bookService.allBooks(isbn13=bookId) />
@@ -47,7 +47,7 @@
             <!---bx:dump var="#bookData#" /--->
             <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 
-                <div class="form-floating mb-3" style="height: 60px;">
+                <div class="form-floating mt-3 mb-3" style="height: 60px;">
                     <input type="number" class="form-control h-100" id="floatingInput01" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#" />
                     <label for="floatingInput01">ISBN13</label>
                 </div>
@@ -67,7 +67,7 @@
                             <label for="floatingInput04">Weight</label>
                         </div>    
                     </div/>
-                    <div class="col-sm-6">            
+                    <div class="col-sm-6 mt-3 mt-sm-0">            
                         <div class="form-floating" style="height: 60px;">
                             <input type="number" class="form-control h-100" id="floatingInput05" placeholder="Pages" name="pages" min="0" value="#bookData.pages#" />
                             <label for="floatingInput05">Pages</label>
@@ -85,7 +85,7 @@
                 </div>  
                 <div class="mb-3" style="height: 440px;">
                     <label for="textarea">Synopsis</label>
-                    <textarea class="form-control h-75" placeholder="Synopsis" id="textarea" name="synopsis">#bookData.synopsis#</textarea>
+                    <textarea class="form-control" placeholder="Synopsis" id="textarea" name="synopsis">#bookData.synopsis#</textarea>
 
                 </div>
                 <label for="bookCover">Cover</label>

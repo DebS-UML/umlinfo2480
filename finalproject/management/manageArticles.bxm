@@ -27,7 +27,7 @@
             </bx:loop>
         </ul>
     </div>
-    <div class="col-sm-9 mt-4">
+    <div class="col-sm-9 mt-4 centralsegment">
         <bx:if articleId gt -1>
             <bx:set articles = articleService.allArticles(id=articleId) />
             <!---bx:dump var="#articleId#" label="articleId in if"--->
@@ -36,16 +36,16 @@
            <!---bx:dump var="#articleData#" /--->
             <form method="POST" action="#cgi.script_name#?tool=manageArticles">
                 <input type="hidden" name="id" value="#articleData.id#" />                
-                <div class="form-floating mb-3" style="height: 60px;">
+                <div class="form-floating mt-3 mb-3" style="height: 60px;">
                     <input type="text" class="form-control h-100" id="floatingInput" placeholder="Article Title" name="title" value="#articleData.title#" />
                     <label for="floatingInput">Title</label>
                 </div>
                 <div class="mb-3" style="height: 440px;">
                     <label for="textarea">Description</label>
-                    <textarea class="form-control h-75" placeholder="Leave a comment here" id="textarea" name="description">#articleData.description#</textarea>
+                    <textarea class="form-control" placeholder="Leave a comment here" id="textarea" name="description">#articleData.description#</textarea>
 
                 </div>
-                <div class="form-check mb-3" style="height: 60px;">
+                <div class="form-check mb-1" style="height: 60px;">
                     <input class="form-check-input" type="checkbox" value="1" id="checkDefault" name="active" #articleData.active==1 ? "checked" : ""# />
                     <label class="form-check-label" for="checkDefault">
                         Active

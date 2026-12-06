@@ -30,3 +30,11 @@
 </script>
 </body>
 </html>
+<style>
+    .centralsegment {
+        min-height: 600px;
+        background-color: rgb(160, 170, 190);
+
+    }
+
+</style>
