@@ -1,0 +1,42 @@
+<bx:if form.keyExists("id")>
+    <bx:set form.active = form.keyExists("active") ? form.active : 0 />
+    <bx:set new finalProject.common.Articles().quickDisable(form.id,form.active) />
+</bx:if>
+
+<bx:set activeArticles = new finalProject.common.Articles().allArticles() />
+
+<bx:output>
+<section class="card" style="max-width: 320px">
+
+    <div class="card-body">
+        <h4 class="card-title">Active Articles</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Articles</th>
+                    <th scope="col">Active</th>
+                </tr>
+            </thead>
+            <bx:loop array="#activeArticles#" index="article">
+                <tr>
+                    <th>#article.title#</th>
+                    <td>
+                        <div class="form-check form-switch">
+                            <form method="POST">
+                                <input type="hidden" name="id" value="#article.id#">
+                                <input class="form-check-input" name="active" 
+                                    type="checkbox" value="1" 
+                                    id="article#article.id#" role="switch" 
+                                    #article.active eq 1 ? "checked" : ""# 
+                                    onchange="this.form.submit()">
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </bx:loop>
+        </table>
+    
+        <a href="#cgi.script_name#?tool=manageArticles" class="btn-solid theme-primary">manage</a>
+    </div>  
+</section>
+</bx:output>

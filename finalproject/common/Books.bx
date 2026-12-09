@@ -6,6 +6,7 @@ class {
        
        arguments.weight = !isValid("numeric", arguments.weight) ? 0 : arguments.weight;
        arguments.pages = !isValid("numeric", arguments.pages) ? 0 : arguments.pages;
+       arguments.publisherId = !isValid("numeric", arguments.publisherId) ? 0 : arguments.publisherId;
 
        queryExecute("
                 INSERT INTO books (isbn13, title, isbn, weight, pages, publisherId, synopsis, image) 
@@ -44,5 +45,13 @@ class {
         });
     }
 
+    function bookCredits( required string isbn13="" ) {
+
+        return queryExecute("SELECT * FROM bookCredit
+            left outer join people on bookCredit.personId=people.id
+            left outer join roles on bookCredit.roleId=roles.id
+            where isbn13=:isbn13",{isbn13:arguments.isbn13},{returntype:"array"}
+        );
+    }
 
 }

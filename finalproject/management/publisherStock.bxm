@@ -1,0 +1,25 @@
+<bx:set pubData = new finalProject.common.Dashboard().publisherStock() />
+
+<bx:output>
+<section class="card" style="max-width: 320px">
+  <div class="card-body">
+    <h4 class="card-title">Publisher Counts</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Publisher</th>
+                <th scope="col">Count</th>
+            </tr>
+        </thead>
+        <bx:loop array="#pubData#" index="publisher">
+            <tr>
+                <th>#publisher.name#</th>
+                <td>#publisher.bookCount#</td>
+            </tr>
+        </bx:loop>
+    </table>
+    
+    <a href="#cgi.script_name#?tool=managePublishers" class="btn-solid theme-primary">manage</a>
+  </div>
+</section>
+</bx:output>

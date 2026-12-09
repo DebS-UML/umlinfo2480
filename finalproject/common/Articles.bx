@@ -25,5 +25,9 @@ class {
         return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
     }
 
+    function quickDisable(id,active=1){
+        queryExecute("update articles set active=:active where id=#id#",{active:arguments.active,id:arguments.id});
+    }
+
 
 }

@@ -1,0 +1,31 @@
+<bx:set dashboardCounts = new finalProject.common.Dashboard().dashboardCounts()>
+
+<bx:output>
+<section class="card" style="max-width: 320px">
+    <div class="card-body">
+        <h4 class="card-title">Total Inventory</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Count</th>
+                </tr>
+            </thead>
+            <tr>
+                <th>Books</th>
+                <td>#dashboardCounts.bookCount#</td>
+            </tr>
+            <tr>
+                <th>Publishers</th>
+                <td>#dashboardCounts.publisherCount#</td>
+            </tr>
+            <tr>
+                <th>People</th>
+                <td>#dashboardCounts.peopleCount#</td>
+            </tr>
+        </table>
+
+        <a href="#cgi.script_name#"?tool=manageBooks" class="btn-solid theme-primary">manage</a>
+    </div>
+</section>
+</bx:output>

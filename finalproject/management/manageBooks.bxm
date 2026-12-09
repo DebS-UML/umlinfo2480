@@ -7,7 +7,7 @@
     <bx:set new finalProject.common.Books().saveAuthor(form.authorisbn13, form.personId, form.roleId) />
 </bx:if>
 
-<bx:if form.keyExists("isbn13")> <!---&& form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != ""--->
+<bx:if form.keyExists("isbn13")> && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != ""
     <bx:if form.keyExists("bookCover") && form.bookCover.len()>
         <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
         <bx:file action="move" source="#fileData.serverDirectory#/#fileData.serverFile#" destination="#expandpath('/images')#" />
@@ -49,6 +49,8 @@
             <!---bx:dump var="#books.len()#" label="books.len()" /--->
             <bx:set bookData = books.len() ? books[1] : {"isbn13":"", "title":"", "isbn":"", "weight":0, "pages":0, "publisherId":0, "synopsis":"", "image":""} />
             <!---bx:dump var="#bookData#" /--->
+            <bx:set authorInfo=bookService.bookCredits(isbn13=bookData.isbn13) />
+
             <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 
                 <div class="form-floating mt-3 mb-3" style="height: 60px;">
@@ -107,6 +109,25 @@
 
             <section style="border: solid thin gray; padding:3px; border-radius:15px; margin-top:10px">
                 <legend>Authors and Contributors</legend>
+                <table class="table table-striped"
+                    <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <bx:loop array="#authorInfo#" item="author" index="i">
+                            <tr>
+                                <th scope="row">#i#</th>
+                                <td>#author.firstName# #author.lastName#</td>
+                                <td>#author.name#</td>
+                            </tr>
+                        </bx:loop>
+                    </tbody>
+                </table>
+
                 <bx:include template="authorinput.bxm" />
             </section>
 

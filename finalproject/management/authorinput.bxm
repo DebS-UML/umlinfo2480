@@ -7,8 +7,8 @@
 
 
     <input type="hidden" name="authorisbn13" value="#bookData.isbn13#">
-    <div class="row">
-        <div class="col-5">
+    <div class="row mx-2">
+        <div class="col-6">
             <div class="form-floating mb-3">
                 <select name="personId" class="form-select" aria-label="Choose an Author" id="authorId">
                     <option value=""></option>
@@ -19,7 +19,7 @@
                 <label for "authorId">Author</label>
             </div>
         </div>
-        <div class="col-5">
+        <div class="col-6">
             <div class="form-floating mb-3">
                 <select name="roleId" class="form-select" aria-label="Choose a Role" id="roleId">
                     <option value=""></option>
@@ -30,8 +30,10 @@
                 <label for="roleId">Role</label>
             </div>
         </div>
-            <bx:dump var="#author.id#" label="author.id">
-            <bx:dump var="#role.id#" label="role.id">
+    </div>
+    <div class="row m-2">
+            <!---bx:dump var="#author.id#" label="author.id"--->
+            <!---bx:dump var="#role.id#" label="role.id"--->
         <div class="col-2">
             <button type="submit" class="btn btn-primary">Submit</button>
         </div>
