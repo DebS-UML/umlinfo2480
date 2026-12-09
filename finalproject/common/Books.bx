@@ -32,6 +32,17 @@ class {
         return queryExecute("SELECT * FROM books #extra#",{},{returntype:"array"});
     }
 
+    function saveAuthor( required string isbn13="", required numeric personId=0, required numeric roleId=0){
+        queryExecute("
+            INSERT into bookCredit (isbn13, personId, roleId)
+            VALUES (:isbn13, :personId, :roleId)
+            ON DUPLICATE KEY UPDATE roleId=:roleId
+        ",{
+            isbn13:arguments.isbn13,
+            personId:arguments.personId,
+            roleId:arguments.roleId
+        });
+    }
 
 
 }

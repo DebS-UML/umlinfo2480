@@ -3,7 +3,11 @@
 <bx:set bookService = new finalProject.common.Books() />
 <bx:set publisherService = new finalProject.common.Publishers() />
 
-<bx:if form.keyExists("isbn13") && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != "">
+<bx:if form.keyExists("authorisbn13") && form.keyExists("personId") && form.keyExists("roleId")>
+    <bx:set new finalProject.common.Books().saveAuthor(form.authorisbn13, form.personId, form.roleId) />
+</bx:if>
+
+<bx:if form.keyExists("isbn13")> <!---&& form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != ""--->
     <bx:if form.keyExists("bookCover") && form.bookCover.len()>
         <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
         <bx:file action="move" source="#fileData.serverDirectory#/#fileData.serverFile#" destination="#expandpath('/images')#" />
@@ -100,7 +104,12 @@
                 </div>
                 <button type="submit" class="btn btn-primary mb-3">Save</button>
             </form>
-        
+
+            <section style="border: solid thin gray; padding:3px; border-radius:15px; margin-top:10px">
+                <legend>Authors and Contributors</legend>
+                <bx:include template="authorinput.bxm" />
+            </section>
+
         </bx:if>
     </div>
 

@@ -23,7 +23,7 @@ class {
 
     }
 
-    function allPeople(id=-1){
+    function allUsers(id=-1){
         var extra = id >= 0 ? " where id=#id#" : "";
         
         return queryExecute("SELECT * FROM people #extra#",{},{returntype:"array"});

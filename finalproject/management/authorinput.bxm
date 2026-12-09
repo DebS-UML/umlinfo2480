@@ -1,0 +1,41 @@
+<bx:set allAuthors = new finalProject.common.Users().allUsers() />
+<bx:set allRoles = new finalProject.common.Roles().allRoles() />
+<!---bx:dump var="#allAuthors#" label="allAuthors"--->
+<!---bx:dump var="#allRoles#" label="allRoles"--->
+<bx:output>
+<form action="#cgi.script_name#?tool=manageBooks" method="POST" enctype="multipart/form-data">
+
+
+    <input type="hidden" name="authorisbn13" value="#bookData.isbn13#">
+    <div class="row">
+        <div class="col-5">
+            <div class="form-floating mb-3">
+                <select name="personId" class="form-select" aria-label="Choose an Author" id="authorId">
+                    <option value=""></option>
+                    <bx:loop array="#allAuthors#" index="author">
+                        <option value="#author.id#">#author.firstName# #author.lastName#</option>
+                    </bx:loop>
+                </select>
+                <label for "authorId">Author</label>
+            </div>
+        </div>
+        <div class="col-5">
+            <div class="form-floating mb-3">
+                <select name="roleId" class="form-select" aria-label="Choose a Role" id="roleId">
+                    <option value=""></option>
+                    <bx:loop array="#allRoles#" index="role">
+                        <option value="#role.id#">#role.name#</option>
+                    </bx:loop>
+                </select>
+                <label for="roleId">Role</label>
+            </div>
+        </div>
+            <bx:dump var="#author.id#" label="author.id">
+            <bx:dump var="#role.id#" label="role.id">
+        <div class="col-2">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</form>
+</bx:output>
+            

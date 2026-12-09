@@ -6,7 +6,7 @@
     trim(form.middleName), trim(form.email), trim(form.bio), form.id) />
 </bx:if>
 
-<bx:set allUsers = userService.allPeople() />
+<bx:set allUsers = userService.allUsers() />
 
 
 <div class="row">
@@ -28,7 +28,7 @@
     </div>
     <div class="col-sm-9 mt-4 centralsegment">
         <bx:if userId gt -1>
-            <bx:set users = userService.allPeople(userId) />
+            <bx:set users = userService.allUsers(userId) />
             <bx:set userData = users.len() ? users[1] : {"firstName":"","lastName":"", "middleName":"",
                 "email":"","bio":"", "id":0} />
            <!---bx:dump var="#userData#" /--->
