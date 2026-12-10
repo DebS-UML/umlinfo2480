@@ -46,12 +46,22 @@ class {
     }
 
     function bookCredits( required string isbn13="" ) {
-
         return queryExecute("SELECT * FROM bookCredit
             left outer join people on bookCredit.personId=people.id
             left outer join roles on bookCredit.roleId=roles.id
             where isbn13=:isbn13",{isbn13:arguments.isbn13},{returntype:"array"}
         );
     }
+
+    function searchBooks( isbn13="", title="" ){
+        return queryExecute("
+            SELECT books.*, publishers.name as publisher
+            FROM books 
+            left outer join publishers on books.publisherId=publishers.id
+
+            where (books.isbn13=:isbn or title like :title)",
+                {isbn:isbn13, title:"%#title#%"},{returntype:"array"});
+    }
+
 
 }

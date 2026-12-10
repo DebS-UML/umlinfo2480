@@ -7,7 +7,7 @@
     <bx:set new finalProject.common.Books().saveAuthor(form.authorisbn13, form.personId, form.roleId) />
 </bx:if>
 
-<bx:if form.keyExists("isbn13")> && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != ""
+<bx:if form.keyExists("isbn13") && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != "">
     <bx:if form.keyExists("bookCover") && form.bookCover.len()>
         <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
         <bx:file action="move" source="#fileData.serverDirectory#/#fileData.serverFile#" destination="#expandpath('/images')#" />

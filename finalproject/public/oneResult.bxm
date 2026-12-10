@@ -1,1 +1,17 @@
-oneResult.bxm
+<bx:output>
+    <div class="centralsegment">
+        <div class="col-sm-3">
+            <img src="/images/#bookInfo[1].image#" alt="#bookInfo[1].title#" class="img-fluid mb-5">
+        </div>
+        <div class="col-sm-9 mt-4">
+        <!---bx:dump var="#bookInfo#" label="bookInfo in oneResult"--->
+            <div>Title: #bookInfo[1].title#</div>
+            <div>Publisher: #bookInfo[1].publisher#</div>
+            <div>Synopsis: #bookInfo[1].synopsis#</div>
+            <div>ISBN13: #bookInfo[1].isbn13#</div>
+            <div>Pages: #bookInfo[1].pages#</div>
+            <div>Weight: #bookInfo[1].weight#</div>
+        </div>
+
+    </div>
+</bx:output>

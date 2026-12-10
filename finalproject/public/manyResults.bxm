@@ -1,1 +1,13 @@
-manyResults.bxm
+<ol class="nav flex-column">
+    <!---bx:dump var="#bookInfo#" label="bookInfo in manyResults"--->
+
+    <bx:output>
+        <bx:loop array="#bookinfo#" item="book" index="i">
+        <li class="nav-item">
+            <a class="nav-link" href="#cgi.script_name#?tool=details&searchTerm=#trim(book.isbn13)#">
+                #trim(book.title)#
+            </a>
+        </li>
+        </bx:loop>
+    </bx:output>
+</ol>

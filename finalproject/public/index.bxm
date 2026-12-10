@@ -50,6 +50,15 @@
         bottom: initial;
     }
 
+
+    .centralsegment {
+        min-height: 600px;
+        background-color: rgb(160, 170, 190);
+
+    }
+
+
+
 </style>
 </body>
 </html>

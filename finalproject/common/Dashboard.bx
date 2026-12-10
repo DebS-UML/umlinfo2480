@@ -10,8 +10,6 @@ class {
         
     }
 
-
-
     function publisherStock(){
         return queryExecute("
         SELECT p.name, count(b.isbn13) as bookCount

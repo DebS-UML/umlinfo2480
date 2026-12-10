@@ -25,7 +25,7 @@
             </tr>
         </table>
 
-        <a href="#cgi.script_name#"?tool=manageBooks" class="btn-solid theme-primary">manage</a>
+        <a href="#cgi.script_name#?tool=manageBooks" class="btn-solid theme-primary">manage</a>
     </div>
 </section>
 </bx:output>

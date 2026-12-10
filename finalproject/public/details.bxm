@@ -1,1 +1,16 @@
-details.bxm
+<bx:param name="searchTerm" default="" />
+<!---bx:set bookstoreFunctions = createObject("finalProject.common.books") /--->
+<bx:set bookstoreFunctions = new finalProject.common.Books() />
+
+<bx:set bookInfo = bookstoreFunctions.searchBooks( isbn13=searchTerm, title=searchTerm) />
+<!---bx:dump var="#bookInfo#" label="bookInfo in details"--->
+<bx:output>
+    <bx:if bookInfo.len() == 0> 
+        <bx:include template="noResults.bxm" />
+    <bx:elseif bookInfo.len() == 1> 
+        <bx:include template="oneResult.bxm" />
+    <bx:else> 
+        <bx:include template="manyResults.bxm" />
+    </bx:if>
+</bx:output>
+
