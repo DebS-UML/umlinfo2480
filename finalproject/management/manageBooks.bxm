@@ -70,7 +70,7 @@
                     <div class="col-sm-6">
                         <div class="form-floating" style="height: 60px;">
                             <input type="number" class="form-control h-100" id="floatingInput04" placeholder="Weight" name="weight" min="0" value="#bookData.weight#" />
-                            <label for="floatingInput04">Weight</label>
+                            <label for="floatingInput04">Weight in Ounces</label>
                         </div>    
                     </div/>
                     <div class="col-sm-6 mt-3 mt-sm-0">            

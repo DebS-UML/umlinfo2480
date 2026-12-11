@@ -2,15 +2,15 @@
 
 <div class="row">
     <div class="col-sm-4">
-        1
+        
         <bx:include template="inventoryCounts.bxm" />
     </div>
     <div class="col-sm-4">
-        2
+        
         <bx:include template="publisherStock.bxm" />
     </div>
     <div class="col-sm-4">
-        3
+        
         <bx:include template="quickArticles.bxm" />
     </div>
 </div>

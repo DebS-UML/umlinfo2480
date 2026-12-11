@@ -15,7 +15,7 @@
         <bx:include template="horizontalNav.bxm" />
     </div>
     <div id="maincontent" class="row">
-        <section id="center" class="col-sm-9 order-last">
+        <section id="center" class="col-sm-9 centralsegment order-last">
             <bx:output>
                 <bx:include template="#tool#.bxm" />
             </bx:output>

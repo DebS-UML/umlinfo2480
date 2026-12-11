@@ -1,3 +1,8 @@
-<div class="col-12 mt-5 mx-5">
-    We don't have any books that match your search word, sorry!
+<div class="col-12 mt-4 centralsegment">
+    <div class="p-5">
+
+        We don't have any books that match your search word.<br />
+        Please try again with a different search word.
+
+    </div>
 </div>

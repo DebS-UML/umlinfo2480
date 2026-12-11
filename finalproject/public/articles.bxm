@@ -3,12 +3,14 @@
 <!---bx:dump var="#currentArticle#" /--->
 
 <bx:output>
-    <bx:if currentArticle.len() EQ 0>
-        <h2>Article Not Found</h2>
-    <bx:else>
-        <h2>#currentArticle[1].title#</h2>
-        <div>
-            #currentArticle[1].description#
-        </div>
-    </bx:if>
+    <div class="px-5 pt-5">
+        <bx:if currentArticle.len() EQ 0>
+            <h2>Article Not Found</h2>
+        <bx:else>
+            <h3>#currentArticle[1].title#</h3>
+            <div class="pt-3">
+                #currentArticle[1].description#
+            </div>
+        </bx:if>
+    </div>
 </bx:output>

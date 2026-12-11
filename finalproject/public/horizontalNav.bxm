@@ -2,8 +2,8 @@
 <bx:set allArticles = articleService.allArticles( active=1) />
 
 <nav class="navbar navbar-expand-xl navbar-light bg-light">
-    <a class="navbar-brand" href="#">
-        <a href="../public"><img src="/images/rdb.png" alt="Read Dese Books Logo"/></a>
+    <a href="../public" class="navbar-brand" href="#">
+        <img src="/images/rdb.png" alt="Read Dese Books Logo"/>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
