@@ -1,7 +1,7 @@
 <bx:output>
 <bx:param name="roleId" default="-1" />
 <bx:set roleService = new finalProject.common.Roles() />
-<bx:if form.keyExists("name") && trim(form.name) != "">
+<bx:if form.keyExists("name") && form.name.trim().len()>
     <bx:set roleService.saveRole(trim(form.name), trim(form.description), form.id) />
 </bx:if>
 

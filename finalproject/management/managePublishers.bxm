@@ -1,7 +1,7 @@
 <bx:output>
 <bx:param name="publisherId" default="-1" />
 <bx:set publisherService = new finalProject.common.Publishers() />
-<bx:if form.keyExists("name") && trim(form.name) != "">
+<bx:if form.keyExists("name") && form.name.trim().len()>
     <bx:set publisherService.savePublisher(trim(form.name), trim(form.street), 
         trim(form.city), trim(form.state), form.id) />
 </bx:if>

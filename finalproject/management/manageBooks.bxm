@@ -3,20 +3,24 @@
 <bx:set bookService = new finalProject.common.Books() />
 <bx:set publisherService = new finalProject.common.Publishers() />
 
-<bx:if form.keyExists("authorisbn13") && form.keyExists("personId") && form.keyExists("roleId")>
+<!---Save author/contributor info, book info must already exist in database--->
+<bx:if form.keyExists("authorisbn13") && form.keyExists("personId") && form.personId.trim().len() && form.keyExists("roleId") && form.roleId.trim().len()>
     <bx:set new finalProject.common.Books().saveAuthor(form.authorisbn13, form.personId, form.roleId) />
 </bx:if>
 
-<bx:if form.keyExists("isbn13") && form.keyExists("title") && trim(form.title) != "" && trim(form.isbn13) != "">
+<bx:if form.keyExists("isbn13") && form.keyExists("title") && form.isbn13.trim().len() && form.title.trim().len()>
+
+    <!---save image of book cover to the images folder and set value for image field--->
     <bx:if form.keyExists("bookCover") && form.bookCover.len()>
         <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
         <bx:file action="move" source="#fileData.serverDirectory#/#fileData.serverFile#" destination="#expandpath('/images')#" />
         <bx:set form.image=fileData.serverFile />
-</bx:if>
+    </bx:if>
 
-
-        <bx:set bookService.saveBook(trim(form.isbn13), trim(form.title), 
+    <!---save book information only if ISBN13 and Title fields have a value that is not an empty string--->
+    <bx:set bookService.saveBook(trim(form.isbn13), trim(form.title), 
             trim(form.isbn), form.weight, form.pages, form.publisherId, form.synopsis, form.image) />
+
 </bx:if>
 
 <bx:set allBooks = bookService.allBooks() />
@@ -104,12 +108,22 @@
                         <input type="file" name="bookCover" id="bookCover" accept="image/*" class="form-control">
                     </div>
                 </div>
+
+                <!---Can't save author/contributor info without first having a authorisbn13 value, let the user know how to add further info later--->
+                <bx:if bookId eq 0>
+                    <div class="mb-3 px-3">To add names of authors and contributors, first save the book info above, then edit the entry.</div>
+                </bx:if>
+
                 <button type="submit" class="btn btn-primary mb-3">Save</button>
             </form>
+       
+        <!---bx:dump var="#authorInfo#" label="authorInfo" /--->
 
+        <!---Can't save author/contributor info without first having a authorisbn13 value--->
+        <bx:if bookId gt 0>
             <section style="border: solid thin gray; padding:3px; border-radius:15px; margin-top:10px">
                 <legend>Authors and Contributors</legend>
-                <table class="table table-striped"
+                <table class="table table-striped">
                     <thead>
                         <tr>
                             <th scope="col"></th>
@@ -132,6 +146,7 @@
             </section>
 
         </bx:if>
+    </bx:if>
     </div>
 
 </div>

@@ -1,7 +1,9 @@
 <bx:output>
 <bx:param name="userId" default="-1" />
 <bx:set userService = new finalProject.common.Users() />
-<bx:if form.keyExists("lastName") && trim(form.lastName) != "">
+
+<!---Save record only if there is something in lastname field or in firstname field, as some people only have one name--->
+<bx:if (form.keyExists("lastName") && form.lastname.trim().len() ) || (form.keyExists("firstName") && form.firstname.trim().len() )>
     <bx:set userService.savePerson(trim(form.firstName), trim(form.lastName),
     trim(form.middleName), trim(form.email), trim(form.bio), form.id) />
 </bx:if>
