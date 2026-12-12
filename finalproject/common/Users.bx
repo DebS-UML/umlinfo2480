@@ -26,7 +26,7 @@ class {
     function allUsers(id=-1){
         var extra = id >= 0 ? " where id=#id#" : "";
         
-        return queryExecute("SELECT * FROM people #extra#",{},{returntype:"array"});
+        return queryExecute("SELECT * FROM people #extra# order by people.lastname, people.firstname",{},{returntype:"array"});
     }
 
 

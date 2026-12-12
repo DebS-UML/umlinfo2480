@@ -13,7 +13,7 @@
                 <select name="personId" class="form-select" aria-label="Choose an Author" id="authorId">
                     <option value=""></option>
                     <bx:loop array="#allAuthors#" index="author">
-                        <option value="#author.id#">#author.firstName# #author.lastName#</option>
+                        <option value="#author.id#">#author.lastName##author.firstName.len() ? ", "& author.firstName: ''#</option>
                     </bx:loop>
                 </select>
                 <label for "authorId">Author</label>

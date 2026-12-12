@@ -1,6 +1,9 @@
 <bx:output >
+
+    <bx:set currentTool = structKeyExists(url, "tool") ? url.tool : "dashboard">
+
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a a href="../management" class="navbar-brand" href="#cgi.script_name#?tool=dashboard">
+        <a a class="navbar-brand" href="#cgi.script_name#?tool=dashboard">
             <img src="/images/rdb.png" alt="Read Dese Books Logo"/>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="##navbarSupportedContent"
@@ -10,25 +13,41 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item active">
-                    <a class="nav-link" href="#cgi.script_name#?tool=dashboard">Home #currClass#<span class="visually-hidden">(current)</span></a>
+                <li class="nav-item">
+                    <a class="nav-link
+                    #currentTool == 'dashboard' ? 'activeMenuItem' : ''#"
+                    href="#cgi.script_name#?tool=dashboard">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#cgi.script_name#?tool=manageArticles">Articles #currClass#</a>
+                    <a class="nav-link
+                    #currentTool == 'manageArticles' ? 'activeMenuItem' : ''#"
+                    href="#cgi.script_name#?tool=manageArticles">Articles</a>
+
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#cgi.script_name#?tool=manageBooks">Books #currClass#</a>
+                    <a class="nav-link
+                     #currentTool == 'manageBooks' ? 'activeMenuItem' : ''#"
+                    href="#cgi.script_name#?tool=manageBooks">Books</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#cgi.script_name#?tool=manageUsers">People #currClass#</a>
+                    <a class="nav-link
+                    #currentTool == 'manageUsers' ? 'activeMenuItem' : ''#" 
+                    href="#cgi.script_name#?tool=manageUsers">People</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#cgi.script_name#?tool=manageRoles">Roles #currClass#</a>
+                    <a class="nav-link
+                    #currentTool == 'manageRoles' ? 'activeMenuItem' : ''#" 
+                    href="#cgi.script_name#?tool=manageRoles">Roles</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#cgi.script_name#?tool=managePublishers">Publishers #currClass#</a>
+                    <a class="nav-link
+                    #currentTool == 'managePublishers' ? 'activeMenuItem' : ''#" 
+                    
+                    href="#cgi.script_name#?tool=managePublishers">Publishers</a>
                 </li>
             </ul>
         </div>
     </nav>
+
+
 </bx:output>

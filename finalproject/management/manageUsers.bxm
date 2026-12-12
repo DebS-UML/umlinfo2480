@@ -2,8 +2,8 @@
 <bx:param name="userId" default="-1" />
 <bx:set userService = new finalProject.common.Users() />
 
-<!---Save record only if there is something in lastname field or in firstname field, as some people only have one name--->
-<bx:if (form.keyExists("lastName") && form.lastname.trim().len() ) || (form.keyExists("firstName") && form.firstname.trim().len() )>
+<!---Save record only if there is something in lastname field, as some people only have one name--->
+<bx:if form.keyExists("lastName") && form.lastname.trim().len()>
     <bx:set userService.savePerson(trim(form.firstName), trim(form.lastName),
     trim(form.middleName), trim(form.email), trim(form.bio), form.id) />
 </bx:if>
@@ -22,7 +22,7 @@
             <bx:loop array="#allUsers#" index="user">
                 <li>
                     <a href="#cgi.script_name#?tool=manageUsers&userId=#user.id#">
-                        #user.firstName# #user.lastName#
+                        #user.lastName##user.firstName.len() ? ", " & user.firstName : ''#
                     </a>
                 </li>
             </bx:loop>

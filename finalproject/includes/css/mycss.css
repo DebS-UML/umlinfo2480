@@ -1,0 +1,35 @@
+.carousel-inner {
+    height: 600px;
+    background-color: rgb(160, 170, 190);
+
+}
+.carousel-caption {
+    background-color: rgba(211, 211, 211, 0.8);
+    padding: 10px 15px;
+    border-radius: 5px; 
+    color: #000;
+    
+    top: 85%;
+    transform: translateY(-85%); 
+    bottom: initial;
+}
+
+
+.centralsegment {
+    min-height: 600px;
+    background-color: rgb(160, 170, 190);
+
+}
+
+.activeMenuItem {
+    background-color:#222222; /*dark gray*/
+    color: #ffffff /*white text*/ 
+}
+
+.activeMenuItem:hover {
+    color: #ADD8E6;
+}
+
+a {
+    text-decoration: none;
+}

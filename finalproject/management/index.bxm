@@ -9,7 +9,6 @@
 </head>
 <body>
 <bx:param name="tool" default="dashboard" />
-<bx:param name="currClass" default="" />
 <div id="wrapper" class="container">
     <bx:include template="header.bxm" />
     <div id="horizontalnav" class="row">
@@ -30,11 +29,3 @@
 </script>
 </body>
 </html>
-<style>
-    .centralsegment {
-        min-height: 600px;
-        background-color: rgb(160, 170, 190);
-
-    }
-
-</style>

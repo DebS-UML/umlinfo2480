@@ -22,7 +22,7 @@ class {
         var extra = active > -1 ? " where active=#active#" : " where 1=1";
         extra &= id >= 0 ? " and id=#id#" : "";
         
-        return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
+        return queryExecute("SELECT * FROM articles #extra# order by articles.title",{},{returntype:"array"});
     }
 
     function quickDisable(id,active=1){

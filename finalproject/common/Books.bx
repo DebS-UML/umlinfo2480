@@ -30,7 +30,7 @@ class {
     function allBooks(isbn13=-1){
         var extra = isbn13 >= 0 ? " where isbn13=#isbn13#" : "";
         
-        return queryExecute("SELECT * FROM books #extra#",{},{returntype:"array"});
+        return queryExecute("SELECT * FROM books #extra# order by books.title",{},{returntype:"array"});
     }
 
     function saveAuthor( required string isbn13="", required numeric personId=0, required numeric roleId=0){
@@ -59,7 +59,8 @@ class {
             FROM books 
             left outer join publishers on books.publisherId=publishers.id
 
-            where (books.isbn13=:isbn or title like :title)",
+            where (books.isbn13=:isbn or title like :title)
+            order by books.title",
                 {isbn:isbn13, title:"%#title#%"},{returntype:"array"});
     }
 

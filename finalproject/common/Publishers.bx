@@ -22,7 +22,7 @@ class {
     function allPublishers(id=-1){
         var extra = id >= 0 ? " where id=#id#" : "";
         
-        return queryExecute("SELECT * FROM publishers #extra#",{},{returntype:"array"});
+        return queryExecute("SELECT * FROM publishers #extra# order by publishers.name",{},{returntype:"array"});
     }
 
 
