@@ -21,7 +21,7 @@
             </bx:output>
         </section>
         <section id="left" class="col-sm-3 order-first">
-            <bx:include template="genrenav.bxm" />
+            <bx:include template="authornav.bxm" />
         </section>
     </div>
     <footer id="footer" class="row" style="text-align: center">

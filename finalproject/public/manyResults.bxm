@@ -8,7 +8,7 @@
             <bx:loop array="#bookinfo#" item="book" index="i">
                 <li class="nav-item">
                     <a class="nav-link text-black"  href="#cgi.script_name#?tool=details&searchTerm=#trim(book.isbn13)#">
-                        #trim(book.title)#
+                        #trim(book.title)#  - #book.lastname# #book.lastname.len() ? ", " & book.firstname : ''# ( #book.roleName# )
                     </a>
                 </li>
             </bx:loop>

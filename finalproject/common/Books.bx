@@ -53,14 +53,30 @@ class {
         );
     }
 
-    function searchBooks( isbn13="", title="" ){
-        return queryExecute("
-            SELECT books.*, publishers.name as publisher
-            FROM books 
-            left outer join publishers on books.publisherId=publishers.id
+    function searchBooks( isbn13="", title="", authorId="" ){
+        var authorClause = authorId.len() ? " and ppl.id=:authorId" : "";
 
-            where (books.isbn13=:isbn or title like :title)",
-                {isbn:isbn13, title:"%#title#%"},{returntype:"array"});
+
+        return queryExecute("
+            SELECT b.*, p.name as publisher, ppl.firstname, ppl.lastname, roles.name as roleName
+            FROM books b
+            left outer join publishers p on b.publisherId=p.id
+            left outer join bookCredit bc on b.isbn13=bc.isbn13
+            left outer join people ppl on bc.personId=ppl.id
+            left outer join roles on bc.roleId=roles.id
+            where (b.isbn13=:isbn or b.title like :title) 
+            #authorClause#",
+            {isbn:isbn13, title:"%#title#%", authorId:authorId},
+            {returntype:"array"});
+    }
+
+
+    function creatorList( required numeric roleId){
+        return queryExecute("SELECT distinct p.*, r.name as roleName, r.id as roleId FROM people p
+            inner join bookCredit b on p.id=b.personId
+            inner join roles r on b.roleId=r.id
+            where r.id=:roleId
+         order by lastname, firstname",{roleId:arguments.roleId},{returntype:"array"});
     }
 
 

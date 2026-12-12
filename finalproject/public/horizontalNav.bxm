@@ -1,7 +1,16 @@
+<bx:param name="activeItem" default="" />
+<bx:param name="articleId" default="" />
+
 <bx:set articleService = new finalProject.common.Articles() />
 <bx:set allArticles = articleService.allArticles( active=1) />
 
-<nav class="navbar navbar-expand-xl navbar-light bg-light">
+<style>
+    .demo {
+        color: red !important;
+    }
+
+</style>
+<nav class="navbar navbar-expand-xl navbar-light bg-light bg-body-tertiary">
     <a href="../public" class="navbar-brand" href="#">
         <img src="/images/rdb.png" alt="Read Dese Books Logo"/>
     </a>
@@ -10,31 +19,32 @@
         <span class="navbar-toggler-icon"></span>
     </button>
 
+    <bx:output>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto">
-            <li class="nav-item active">
-                <a class="nav-link" href="/finalProject/public">Home <span class="visually-hidden">(current)</span></a>
+            <li class="nav-item ">
+
+                <a class="nav-link #articleId=='' ? 'demo' : ''#" href="/finalProject/public">Home <span class="visually-hidden">(current)</span></a>
             </li>
-            <bx:output>
+            
                 <bx:loop array=#allArticles# index="article">
                     <li class="nav-item">
-                        <a class="nav-link" href="#cgi.script_name#?articleId=#article.id#&tool=articles">#article.title#</a>
+                        <a class="nav-link #articleId=='#article.id#' ? 'demo' : ''# " href="#cgi.script_name#?articleId=#article.id#&tool=articles">#article.title#</a>
                     </li>
                 </bx:loop>
-            </bx:output>
             <li class="nav-item">
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="../management">Management</a>
             </li>
         </ul>
-        <bx:output>
+
         <form class="d-flex ms-auto" action="#cgi.script_name#?tool=details" method="POST">
 
             <input name="searchTerm" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
 
             <button class="btn btn-outline-success" type="submit">Search</button>
         </form>
-        </bx:output>
     </div>
+    </bx:output>
 </nav>
