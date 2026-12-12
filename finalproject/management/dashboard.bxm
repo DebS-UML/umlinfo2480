@@ -1,16 +1,17 @@
 <h2>Daily Dashboard</h2>
-
-<div class="row">
-    <div class="col-sm-4">
-        
-        <bx:include template="inventoryCounts.bxm" />
-    </div>
-    <div class="col-sm-4">
-        
-        <bx:include template="publisherStock.bxm" />
-    </div>
-    <div class="col-sm-4">
-        
-        <bx:include template="quickArticles.bxm" />
+<div class="centralsegment">
+    <div class="row">
+        <div class="col-lg-4 p-4">
+            
+            <bx:include template="inventoryCounts.bxm" />
+        </div>
+        <div class="col-lg-4 p-4">
+            
+            <bx:include template="publisherStock.bxm" />
+        </div>
+        <div class="col-lg-4 p-4">
+            
+            <bx:include template="quickArticles.bxm" />
+        </div>
     </div>
 </div>

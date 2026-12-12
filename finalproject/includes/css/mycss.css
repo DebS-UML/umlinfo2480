@@ -21,15 +21,34 @@
 
 }
 
-.activeMenuItem {
-    background-color:#222222; /*dark gray*/
-    color: #ffffff /*white text*/ 
-}
-
-.activeMenuItem:hover {
-    color: #ADD8E6;
-}
-
 a {
     text-decoration: none;
+}
+
+.topnav:hover{
+    background-color: #ADD8E6;
+}
+
+.searchresults {
+    color: #D5FFFF;
+}
+
+.searchresults:hover {
+    color: #0000CD;
+}
+
+
+
+.activeMenuItem, .activeMenuItem:hover{
+    background-color:#222222; /*dark gray*/
+    color: #ffffff; /*white text*/ 
+}
+
+.heading {
+    color: #ffffff;
+
+}
+
+.heading:hover {
+    color: #ADD8E6;
 }

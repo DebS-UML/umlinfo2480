@@ -10,7 +10,7 @@
 
 
 <div class="row">
-    <div class="col-sm-3 ps-5 my-3">
+    <div class="col-md-3 ps-5 my-3">
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageArticles&articleId=0">
@@ -27,7 +27,7 @@
             </bx:loop>
         </ul>
     </div>
-    <div class="col-sm-9 mt-4 centralsegment">
+    <div class="col-md-9 mt-4 centralsegment">
         <bx:if articleId gt -1>
             <bx:set articles = articleService.allArticles(id=articleId) />
             <!---bx:dump var="#articleId#" label="articleId in if"--->

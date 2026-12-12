@@ -9,7 +9,7 @@
 
 
 <div class="row">
-    <div class="col-sm-3 ps-5 my-3">
+    <div class="col-md-3 ps-5 my-3">
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageRoles&roleId=0">
@@ -25,7 +25,7 @@
             </bx:loop>
         </ul>
     </div>
-    <div class="col-sm-9 mt-4 centralsegment">
+    <div class="col-md-9 mt-4 centralsegment">
         <bx:if roleId gt -1>
             <bx:set roles = roleService.allRoles(roleId) />
             <bx:set roleData = roles.len() ? roles[1] : {"name":"", "description":"", "id":0} />

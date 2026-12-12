@@ -4,7 +4,7 @@
 <bx:set allArticles = articleService.allArticles( active=1) />
 
 <nav class="navbar navbar-expand-xl navbar-light bg-light">
-    <a href="../public" class="navbar-brand" href="#">
+    <a href="../public" class="navbar-brand topnav" href="#">
         <img src="/images/rdb.png" alt="Read Dese Books Logo"/>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
@@ -15,19 +15,17 @@
     <bx:output>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link #articleId=='' ? 'activeMenuItem' : ''#" href="/finalProject/public">Home <span class="visually-hidden">(current)</span></a>
+                <li class="nav-item topnav">
+                    <a class="nav-link #articleId=='' ? 'activeMenuItem' : ''#" href="/finalProject/public">Home</a>
                 </li>
 
-                    <bx:loop array=#allArticles# index="article">
-                        <li class="nav-item">
-                            <a class="nav-link #articleId=='#article.id#' ? 'activeMenuItem' : ''# " href="#cgi.script_name#?articleId=#article.id#&tool=articles">#article.title#</a>
-                        </li>
-                    </bx:loop>
+                <bx:loop array=#allArticles# index="article">
+                    <li class="nav-item topnav">
+                        <a class="nav-link #articleId=='#article.id#' ? 'activeMenuItem' : ''# " href="#cgi.script_name#?articleId=#article.id#&tool=articles">#article.title#</a>
+                    </li>
+                </bx:loop>
 
-                <li class="nav-item">
-                </li>
-                <li class="nav-item">
+                 <li class="nav-item topnav">
                     <a class="nav-link" href="../management">Management</a>
                 </li>
             </ul>

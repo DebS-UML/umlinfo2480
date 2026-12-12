@@ -3,7 +3,7 @@
     <bx:set currentTool = structKeyExists(url, "tool") ? url.tool : "dashboard">
 
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a a class="navbar-brand" href="#cgi.script_name#?tool=dashboard">
+        <a a class="navbar-brand topnav" href="#cgi.script_name#?tool=dashboard">
             <img src="/images/rdb.png" alt="Read Dese Books Logo"/>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="##navbarSupportedContent"
@@ -13,33 +13,33 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                     #currentTool == 'dashboard' ? 'activeMenuItem' : ''#"
                     href="#cgi.script_name#?tool=dashboard">Home</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                     #currentTool == 'manageArticles' ? 'activeMenuItem' : ''#"
                     href="#cgi.script_name#?tool=manageArticles">Articles</a>
 
                 </li>
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                      #currentTool == 'manageBooks' ? 'activeMenuItem' : ''#"
                     href="#cgi.script_name#?tool=manageBooks">Books</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                     #currentTool == 'manageUsers' ? 'activeMenuItem' : ''#" 
                     href="#cgi.script_name#?tool=manageUsers">People</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                     #currentTool == 'manageRoles' ? 'activeMenuItem' : ''#" 
                     href="#cgi.script_name#?tool=manageRoles">Roles</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item topnav">
                     <a class="nav-link
                     #currentTool == 'managePublishers' ? 'activeMenuItem' : ''#" 
                     

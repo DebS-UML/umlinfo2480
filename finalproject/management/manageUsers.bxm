@@ -12,7 +12,7 @@
 
 
 <div class="row">
-    <div class="col-sm-3 ps-5 my-3">
+    <div class="col-md-3 ps-5 my-3">
         <ul class="list-group">
             <li>
                 <a href="#cgi.script_name#?tool=manageUsers&userId=0">
@@ -28,7 +28,7 @@
             </bx:loop>
         </ul>
     </div>
-    <div class="col-sm-9 mt-4 centralsegment">
+    <div class="col-md-9 mt-4 centralsegment">
         <bx:if userId gt -1>
             <bx:set users = userService.allUsers(userId) />
             <bx:set userData = users.len() ? users[1] : {"firstName":"","lastName":"", "middleName":"",
