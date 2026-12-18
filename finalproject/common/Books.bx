@@ -53,16 +53,35 @@ class {
         );
     }
 
-    function searchBooks( isbn13="", title="" ){
+    function searchBooks( isbn13="", title="", authorId=""){
+        var authorClause = authorId.len() ? " and ppl.id=:authorId" : "";
+        
         return queryExecute("
-            SELECT books.*, publishers.name as publisher
-            FROM books 
-            left outer join publishers on books.publisherId=publishers.id
+            SELECT b.*, pub.name as publisher, ppl.firstname, ppl.lastname, roles.name as roleName
+            FROM books b
+            left outer join publishers pub on b.publisherId=pub.id
+            left outer join bookCredit bc on b.isbn13=bc.isbn13
+            left outer join people ppl on bc.personId=ppl.id
+            left outer join roles on bc.roleId=roles.id
+            where (b.isbn13=:isbn or b.title like :title)
+            and roles.id = '1'
 
-            where (books.isbn13=:isbn or title like :title)
-            order by books.title",
-                {isbn:isbn13, title:"%#title#%"},{returntype:"array"});
+            #authorClause#",
+            {isbn:isbn13, title:"%#title#%", authorId:authorId},{returntype:"array"});
     }
 
+
+    function creatorList(required numeric roleId){
+        return queryExecute("
+            SELECT distinct ppl.*, r.name as roleName, r.id as roleId
+            from people ppl  
+                inner join bookCredit bc on ppl.id = bc.personId    
+                inner join roles r on bc.roleId = r.id
+                where r.id=:roleId
+            order by lastname, firstname",
+                {roleId:arguments.roleId},
+                {returntype:"array"});
+
+    }
 
 }

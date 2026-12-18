@@ -1,0 +1,18 @@
+<bx:set bookService = new finalProject.common.Books() />
+<bx:set authorList = bookService.creatorList(roleId=1) />
+
+
+<bx:output>
+    <div class="pt-5">
+        <h3>Search by Author</h3>
+        <ul class="nav flex-column">
+            <bx:loop array="#authorList#" index="author">
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="#cgi.script_name#?tool=details&authorId=#author.id#">
+                        #author.lastname# #author.firstname.len() ? ", " & author.firstname : ""#
+                    </a>
+                </li>
+            </bx:loop>
+        </ul>
+</bx:output>

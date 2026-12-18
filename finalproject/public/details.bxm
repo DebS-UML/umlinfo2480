@@ -1,8 +1,9 @@
 <bx:param name="searchTerm" default="" />
+<bx:param name="authorId" default="" />
 <!---bx:set bookstoreFunctions = createObject("finalProject.common.books") /--->
 <bx:set bookstoreFunctions = new finalProject.common.Books() />
 
-<bx:set bookInfo = bookstoreFunctions.searchBooks( isbn13=searchTerm, title=searchTerm) />
+<bx:set bookInfo = bookstoreFunctions.searchBooks( isbn13=searchTerm, title=searchTerm, authorId=authorId) />
 <!---bx:dump var="#bookInfo#" label="bookInfo in details"--->
 <bx:output>
     <bx:if bookInfo.len() == 0> 
