@@ -15,4 +15,5 @@
                 </li>
             </bx:loop>
         </ul>
+    </div>
 </bx:output>
