@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>INFO2480 Web Data Implementation Journal</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    </head>
+    <body>
+        <div class="ms-5">
+            <h1>INFO2480 Web Data Implementation Course Weekly Journal</h1>
+            <h3>Week 2</h3>
+                <ul>
+                    <li>I was able to do the exercises in the 
+                        learnBoxLang module.</li>
+                    <li>After attending the class chat session on Tuesday, I added 
+                        some different ways to answer the questions in the 
+                        learnBoxLang module.</li>
+                </ul>
+            <h3>Week 3</h3>
+                <ul>
+                    <li>I was able to merge my week 2 branch into the main branch and 
+                        create a new week 3 branch with no problems.</li>
+                    <li>I had some difficulty setting my new password to the MySQL 
+                        server through the MySQL Workbench, but I was able to set the passsword in DataGrip.</li>
+                    <li>I was able to break the index.html file into multiple .bxm files 
+                        per the instructions with no problems.</li>
+                    <li>I read more about BootStrap v5.3 classes.</li>
+                    <li>I noticed that the toggle for the navbar collapse was not working 
+                        and I did a search for the BootStrap v5.3 syntax for this function to correct it.</li>
+                    <li>The images of the book covers that are displayed in the carousel are different heights. 
+                        I wanted the height of that section to not change, so I added a &lt;style&gt; tag to the index.bxm
+                        file and added the CSS to make that section have a fixed height and a background color that 
+                        allows the white navigation buttons to be visible. I also added the CSS to move the caption to the middle.</li>
+                    <li>It was interesting to see that the display of the file that is broken up into different 
+                        files is the same as the original .html file.</li>
+                    <li>Further modifications after attending class chat session on Tuesday: updated Application.bx file 
+                        to use "datasource" instead of "dsource"</li>
+                </ul>
+            <h3>Week 4</h3>
+                <ul>
+                    <li>I was able to merge my week 3 branch into the main branch and 
+                        create a new week 4 branch with no problems.</li>
+                    <li>I added an &lt;a&gt; tag to the logo image to go back to the public/index.bxm file.</li>
+                    <li>I was able to connect to the database after updating the .cfconfig.json and .env and Application.bx files.</li>
+                    <li>There was already a .gitignore file and it already included the .env file.</li>
+                    <li>Opening the dbtext.bxm file showed a green table with several columns, as described in the book.</li>
+                    <li>I used DataGrip to create the articles table. I noticed that DataGrip uses "varchar" instead of "nvarchar"</li>
+                    <li>I realized that it was possible to save a new record into the articles table where the form field was actually 
+                        blank, so I used the trim() function to prevent that.</li>
+                </ul>
+
+            <h3>Week 5</h3>
+                <ul>
+                    <li>I was able to merge my week 4 branch into the main branch and 
+                        create a new week 5 branch with no problems.</li>
+                    <li>I was able to add the code to link to the hugeRTE CDN with no problems.</li>
+                    <li>I added some BootStrap v5.3 classes to adjust margins and placement of form fields.</li>
+                    <li>I was able to display the articles on the Nav Bar and display the text of the articles.</li>
+                </ul>
+            <h3>Week 6</h3>
+                <ul>
+                    <li>I was able to merge my week 5 branch into the main branch and 
+                        create a new week 6 branch with no problems.</li>
+                    <li>The syntax in this chapter for controlling whether the form is displayed or not is different from that in the earlier chapters.</li>
+                    <li>I got some error messages, and so I changed to syntax to be similar to that in the earlier chapters.</li>
+                    <li>Further modifications after attending class chat session on Tuesday: I added a new "synopsis" field to the 
+                        Books table, and added a corresponding input field on the form.</li>
+                    <li>For all the class .bx files, I modified the function to display one or more items so that it could be used 
+                        for both displaying the list of items at the left side, and for displaying an individual record based on 
+                        the one the user clicks on. And then I deleted the function that is used to select one item by the id.</li>
+                    <li>it was interesting to learn about how image files are added to a web page, the file is first uploaded
+                        and then moved to a specified file folder.</li>
+                </ul>
+            <h3>Week 7</h3>
+                <ul>
+                    <li>I was able to merge my week 6 branch into the main branch and 
+                        create a new week 7 branch with no problems.</li>
+                    <li>When setting up the new table in DataGrip, it would not create the foreign key, from an internet 
+                        search, I learned that the collation of fields had to match, so I 
+                        updated all fields in all tables to have the same collation.</li>
+                    <li>In the manageBooks.bxm file, I added code to test whether the authorisbn13 value is &gt; 0 and only 
+                        show the author/contributor section if the book id exists.</li>
+                    <li>Added comments to various files, especially manageBooks.bxm as it seems to be the most complex one with two separate forms.</li>
+                </ul>
+            <h3>Week 8</h3>
+                <ul>
+                    <li>I was able to merge my week 7 branch into the main branch and 
+                        create a new week 8 branch with no problems.</li>
+                    <li>I installed the Todo Tree plugin in my VS Code application, but there is some error where it needs vscode-ripgrep.</li>
+                    <li>After the Saturday chat session, I added a parameter and a &lt;style&gt; block to have the active menu item have a 
+                        different appearance in the horizontalNav.bxm and also the mangementNav.bxm files.</li>
+                    <li>After the Saturday chat session, I added a authorNav.bxm section.</li>
+                    <li>I moved several &lt;style&gt; blocks to a separate mycss.css file.</li>
+                    <li>I double-checked to make sure all &lt;bx:dump&gt; tags were commented out.</li>
+                    <li>I added some Bootstrap classes to adjust the margins and padding of the search results section and the author nav section,
+                        and to add a different hover appearance to links.</li>
+                </ul>
+        </div>
+
+    </body>
+</html>

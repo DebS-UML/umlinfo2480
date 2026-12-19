@@ -39,6 +39,7 @@
                             
                         --->
                             <li class="nav-item"><a href="dbtest.bxm" class="nav-link" target="_blank">dbtest.bxm</a></li>
+                            <li class="nav-item"><a href="journal.html" class="nav-link" target="_blank">journal.html</a></li>
                         </ul>
                     </div>
                     <div id="center" class="col-9">

@@ -52,3 +52,7 @@ a {
 .heading:hover {
     color: #ADD8E6;
 }
+
+.authorlist:hover {
+    color: #000000;
+}
